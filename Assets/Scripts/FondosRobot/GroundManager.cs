@@ -88,6 +88,7 @@ public class GroundManager : MonoBehaviour
     private float nextLightX;
 
     private bool previousZone = false;
+    private bool initialized = false;
 
     void Start()
     {
@@ -175,6 +176,7 @@ public class GroundManager : MonoBehaviour
             SpawnLightSlot(nextLightX, previousZone);
             nextLightX += lightSpacing;
         }
+        initialized = true;
     }
 
     void Update()
@@ -586,4 +588,71 @@ public class GroundManager : MonoBehaviour
         });
     }
 
+    public void ResetToFirstZone()
+    {
+        if (!initialized) return;
+
+        // Devolver todos los objetos activos a sus pools
+        ReturnAllToPool(beams);
+        ReturnAllToPool(tiles);
+        ReturnAllToPool(lights);
+
+        if (decorationRow1.configured)
+            ReturnAllToPool(decorationRow1.elements);
+
+        if (decorationRow2.configured)
+            ReturnAllToPool(decorationRow2.elements);
+
+        // Reiniciar índices
+        beamIndex = 0;
+
+        decorationRow1.sequenceIndex = 0;
+        decorationRow2.sequenceIndex = 0;
+
+        previousZone = backgroundManager.IsSecondZone;
+
+        // GENERAR VIGAS
+        float beamX = leftEdge;
+
+        while (beamX < rightEdge + beamWidth)
+        {
+            SpawnBeam(beamX);
+            beamX += beamWidth;
+        }
+
+        // GENERAR BALDOSAS
+        float tileX = leftEdge;
+
+        while (tileX < rightEdge + maxTileWidth)
+        {
+            float width = SpawnTile(tileX);
+            tileX += width;
+        }
+
+        // GENERAR DECORACIONES
+        if (decorationRow1.configured)
+            InitializeDecorationRow(decorationRow1);
+
+        if (decorationRow2.configured)
+            InitializeDecorationRow(decorationRow2);
+
+        // GENERAR LUCES DE ZONA 1
+        nextLightX = leftEdge;
+
+        while (nextLightX < rightEdge + lightSpacing)
+        {
+            SpawnLightSlot(nextLightX, false);
+            nextLightX += lightSpacing;
+        }
+    }
+
+    private void ReturnAllToPool(List<GroundElement> elements)
+    {
+        for (int i = elements.Count - 1; i >= 0; i--)
+        {
+            ReturnToPool(elements[i]);
+        }
+
+        elements.Clear();
+    }
 }

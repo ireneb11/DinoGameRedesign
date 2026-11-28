@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     private CharacterController character;
     private Vector3 direction;
+    
 
     public float jumpForce = 8f;
     public float gravity = 9.81f * 2f;
@@ -18,6 +19,7 @@ public class Player : MonoBehaviour
 
     private bool dead;
     private AnimatedSprite animatedSprite;
+    private bool isJumping; // añadido
     private SpriteRenderer spriteRenderer;
     // -----------------------------------------
 
@@ -26,6 +28,7 @@ public class Player : MonoBehaviour
         character = GetComponent<CharacterController>();
         animatedSprite = GetComponentInChildren<AnimatedSprite>(); // AÑADIDO
         spriteRenderer = GetComponentInChildren<SpriteRenderer>(); // AÑADIDO
+
     }
 
     private void OnEnable()
@@ -42,9 +45,12 @@ public class Player : MonoBehaviour
     {
         dead = true; // ya no puede saltar, pero cae al suelo si estaba en el aire
 
-        if (animatedSprite != null) animatedSprite.enabled = false;
-
-        if (animator != null)
+        //if (animatedSprite != null) animatedSprite.enabled = false;
+        if (animatedSprite != null)
+        {
+            animatedSprite.PlayDead();
+        }
+        else if (animator != null)
         {
             animator.SetTrigger("Death");
         }
@@ -61,10 +67,17 @@ public class Player : MonoBehaviour
         if (character.isGrounded)
         {
             direction = Vector3.down;
+            if (isJumping)  //añadido
+            {
+                isJumping = false;
+                animatedSprite.PlayRun();
+            }
 
             if (!dead && Input.GetButton("Jump"))
             { // MODIFICADO: !dead
                 direction = Vector3.up * jumpForce;
+                isJumping = true;  //añadido
+                animatedSprite.PlayJump();  //añadido
             }
         }
 
@@ -75,6 +88,8 @@ public class Player : MonoBehaviour
     {
         if (other.CompareTag("Obstacle"))
         {
+            dead = true;
+            animatedSprite.PlayDead();
             GameManager.Instance.GameOver();
         }
     }

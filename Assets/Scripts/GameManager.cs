@@ -22,6 +22,9 @@ public class GameManager : MonoBehaviour
     private Player player;
     private Spawner spawner;
 
+    private BackgroundManager backgroundManager; //cambio fondos
+    private GroundManager groundManager;
+
     // ---- AÑADIDO: salvación ----
     private RescueMinigame rescue;
     private float speedBeforeDeath;
@@ -55,11 +58,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        player = FindObjectOfType<Player>();
-        spawner = FindObjectOfType<Spawner>();
+        player = FindFirstObjectByType<Player>();
+        spawner = FindFirstObjectByType<Spawner>();
+        backgroundManager = FindFirstObjectByType<BackgroundManager>();// cambio fondo
+        groundManager = FindFirstObjectByType<GroundManager>();
 
         // AÑADIDO: si no hay RescueMinigame en la escena, el juego funciona como el original
-        rescue = FindObjectOfType<RescueMinigame>();
+        rescue = FindFirstObjectByType<RescueMinigame>();
 
         NewGame();
     }
@@ -76,12 +81,17 @@ public class GameManager : MonoBehaviour
         score = 0f;
         gameSpeed = initialGameSpeed;
         enabled = true;
+        backgroundManager.ResetToFirstZone(); //reset fondos
+        if (groundManager != null)
+            groundManager.ResetToFirstZone();
 
         // AÑADIDO
         rescueUsed = false;
         IsRescuing = false;
 
         player.gameObject.SetActive(true);
+        player.GetComponent<AnimatedSprite>().ResetToRun();
+
         spawner.gameObject.SetActive(true);
         gameOverText.gameObject.SetActive(false);
         retryButton.gameObject.SetActive(false);
@@ -153,6 +163,11 @@ public class GameManager : MonoBehaviour
 
         if (success)
         {
+            // Al ganar el minijuego, comienza la Zona 2
+            if (backgroundManager != null)
+            {
+                backgroundManager.ChangeToSecondZone();
+            }
             Revive();
         }
         else
@@ -168,6 +183,7 @@ public class GameManager : MonoBehaviour
 
         IsReviving = true;
         player.gameObject.SetActive(true);
+        player.GetComponent<AnimatedSprite>().ResetToRun();
         IsReviving = false;
 
         // El spawner arranca con su retraso aleatorio, así que hay margen antes del siguiente obstáculo

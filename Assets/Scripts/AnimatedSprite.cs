@@ -108,6 +108,13 @@ public class AnimatedSprite : MonoBehaviour
             spriteRenderer.sprite = sprites[frame];
         }
     }
+
+    public void ResetToRun()
+    {
+        isDead = false;
+        isJumping = false;
+        SetAnimation(runSprites);
+    }
 }
 
 /* using UnityEngine;

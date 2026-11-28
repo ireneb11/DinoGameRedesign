@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5791710243363160482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3262152197442828244}
+  - component: {fileID: 120104157987805598}
+  m_Layer: 0
+  m_Name: BackgroundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3262152197442828244
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5791710243363160482}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &120104157987805598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5791710243363160482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2a86aa9153baae4a93c608c68c47ce1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackgroundManager
+  windowPrefab: {fileID: 3670351915198018383, guid: d7b121fa81060c043aefe94a99700cca, type: 3}
+  hallway1Prefab: {fileID: 2948597566234361622, guid: 34ce05f62c0e1d0449a7f98fc314ebed, type: 3}
+  hallway2Prefab: {fileID: 4399625656825647569, guid: 75fd5227b9e4ca542a82ffcac552949a, type: 3}
+  columnZone1Prefab: {fileID: 4957335838912323273, guid: 5dd277870b03b7142a6b9782c33ab146, type: 3}
+  laboratoryPrefab: {fileID: 950883912135960615, guid: b53b703dcd4747c41a3880bea65a7dcd, type: 3}
+  hallway3Prefab: {fileID: 9169977747956548194, guid: 80731e3501f63174fb63f975feb1606e, type: 3}
+  hallway4Prefab: {fileID: 6967098880608480755, guid: 28a10334c9431b44790cf5d820457d95, type: 3}
+  columnZone2Prefab: {fileID: 3923957289485264385, guid: a196f2ef9db90f74e9464938303928be, type: 3}
+  backgroundWidth: 14.22
+  columnWidth: 1.2
+  yPosition: 0
+  zoneDuration: 240

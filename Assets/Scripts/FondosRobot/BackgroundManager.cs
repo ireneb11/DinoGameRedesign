@@ -22,11 +22,11 @@ public class BackgroundManager : MonoBehaviour
     [Header("Movimiento")]
     public float yPosition = 0f;
 
-    [Header("Duracion Zona 1 (segundos)")]
+    /*[Header("Duracion Zona 1 (segundos)")]
     public float zoneDuration = 240f;
 
     private float elapsedTime = 0f;
-    public bool IsSecondZone => elapsedTime >= zoneDuration;
+    public bool IsSecondZone => elapsedTime >= zoneDuration;*/
 
     private int firstZoneIndex = 0;
     private int secondZoneIndex = 0;
@@ -39,6 +39,16 @@ public class BackgroundManager : MonoBehaviour
     private Camera mainCamera;
     private float leftEdge;
     private float rightEdge;
+    
+    private bool secondZoneStarted = false;// cambio zonas
+    private bool initialized = false;
+
+    public bool IsSecondZone => secondZoneStarted;
+
+    public void ChangeToSecondZone()
+    {
+        secondZoneStarted = true;
+    }
 
     void Start()
     {
@@ -83,11 +93,12 @@ public class BackgroundManager : MonoBehaviour
             SpawnBackground(x);
             x += segmentWidth;
         }
+        initialized = true;
     }
 
     void Update()
     {
-        elapsedTime += Time.deltaTime;
+        // elapsedTime += Time.deltaTime;
 
         for (int i = backgrounds.Count - 1; i >= 0; i--)
         {
@@ -124,7 +135,7 @@ public class BackgroundManager : MonoBehaviour
         GameObject backgroundPrefab;
         GameObject columnPrefab;
 
-        if (elapsedTime < zoneDuration)
+        if (!secondZoneStarted)
         {
             // ZONA 1
 
@@ -191,5 +202,34 @@ public class BackgroundManager : MonoBehaviour
         );
 
         backgrounds.Add(segment.transform);
+    }
+    public void ResetToFirstZone()
+    {
+        if (!initialized) return;
+
+        // Eliminar los fondos anteriores
+        foreach (Transform bg in backgrounds)
+        {
+            bg.gameObject.SetActive(false);
+            Destroy(bg.gameObject);
+        }
+
+        backgrounds.Clear();
+
+        // Reiniciar la zona
+        secondZoneStarted = false;
+
+        // Reiniciar el orden de los fondos
+        firstZoneIndex = 0;
+        secondZoneIndex = 0;
+
+        // Volver a generar los fondos iniciales
+        float x = leftEdge;
+
+        while (x < rightEdge + segmentWidth)
+        {
+            SpawnBackground(x);
+            x += segmentWidth;
+        }
     }
 }

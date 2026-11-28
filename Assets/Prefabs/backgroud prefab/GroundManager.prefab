@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6789666470377585182
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5683946153790898367}
+  - component: {fileID: 7521177096690986272}
+  m_Layer: 0
+  m_Name: GroundManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5683946153790898367
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6789666470377585182}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.1, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7521177096690986272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6789666470377585182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42e42f98c62802947b2de7b2ebe50758, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GroundManager
+  beamPrefabs:
+  - {fileID: 3804252371589076847, guid: 52b71317059c50b428af7bc3d1cb2494, type: 3}
+  - {fileID: 3160766133723722542, guid: 9e28ace4a8e99f84fb31fbf2e4aa4d43, type: 3}
+  beamWidth: 4.76
+  beamY: 3.26
+  tilePrefabs:
+  - {fileID: 7132894184925576062, guid: b863999499b87d64c89d8e9239a18c80, type: 3}
+  - {fileID: 4149777800315330075, guid: 3647069a5631bcc449397a8cf2a1d98f, type: 3}
+  - {fileID: 3867404210456458824, guid: b6e8185c4d468fb45aaa84b075ac0cfd, type: 3}
+  - {fileID: 2616827169919034171, guid: f36726b4572ba7246ab3235074b912e7, type: 3}
+  tileWidths:
+  - 2.3111
+  - 1.91111
+  - 1.5111
+  - 1.6
+  tileY: -2.549253
+  decorationRow1:
+    zone1Prefabs:
+    - {fileID: 5668374090483493297, guid: c6e769c36108be74f84f21e1d347588b, type: 3}
+    - {fileID: 1608012864249443823, guid: 6a426aeb34758064c82e39fd69f6db80, type: 3}
+    zone1Widths:
+    - 4.17
+    - 6
+    zone2Prefabs:
+    - {fileID: 5668374090483493297, guid: c6e769c36108be74f84f21e1d347588b, type: 3}
+    - {fileID: 1608012864249443823, guid: 6a426aeb34758064c82e39fd69f6db80, type: 3}
+    zone2Widths:
+    - 4.17
+    - 4.17
+    yPosition: -3.99
+    gap: 0.5
+  decorationRow2:
+    zone1Prefabs:
+    - {fileID: 9084166345919063502, guid: ce769bd6998ac2941878605366c8af83, type: 3}
+    - {fileID: 1096475297783484688, guid: f1269f22d67e7824c891f57bdae76408, type: 3}
+    zone1Widths:
+    - 4.17
+    - 4
+    zone2Prefabs:
+    - {fileID: 9084166345919063502, guid: ce769bd6998ac2941878605366c8af83, type: 3}
+    - {fileID: 4748917102363236398, guid: e731cfb57cc1bf74a9e4c4598d9975dc, type: 3}
+    zone2Widths:
+    - 4
+    - 4
+    yPosition: -2.56
+    gap: 1
+  blueLightPrefab: {fileID: 1685405733564298080, guid: d52f27aa8d0f59b44bf00313e12821dc, type: 3}
+  orangeLightPrefab: {fileID: 5420298543342713310, guid: 158ec4a1e00ab514d9299be87481362b, type: 3}
+  greenLightPrefab: {fileID: 4674044813889988407, guid: 2c15b51a3aaf38f44baad7fd93de0a15, type: 3}
+  pinkLightPrefab: {fileID: 8407378657918311460, guid: 11ede55e35e76de40b3aa00b168f1d25, type: 3}
+  lightSpacing: 5
+  lightSpawnChance: 0.99
+  lightWidth: 1
+  lightY: 3.02
