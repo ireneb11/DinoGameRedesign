@@ -47,6 +47,11 @@ public class RescueMinigame : MonoBehaviour
     [SerializeField] private bool enableDebugWinKey = true;
     [SerializeField] private KeyCode debugWinKey = KeyCode.R;
 
+    [Header("Sonidos del minijuego")]  // sonido
+    [SerializeField] private AudioSource minigameAudioSource;
+    [SerializeField] private AudioClip collectSound;
+    [SerializeField] private AudioClip hazardSound;
+
     private class Item
     {
         public Transform t;
@@ -162,14 +167,25 @@ public class RescueMinigame : MonoBehaviour
 
             if (item.lane == currentLane && Mathf.Abs(p.x - marker.position.x) <= hitRadius)
             {
-                if (item.hazard) timeLeft -= hazardTimePenalty;
-                else collected++;
+                if (item.hazard)
+                {
+                    timeLeft -= hazardTimePenalty;
 
-                Destroy(item.t.gameObject);
-                items.RemoveAt(i);
-            }
-            else if (p.x < leftX)
-            {
+                    if (minigameAudioSource != null && hazardSound != null)
+                    {
+                        minigameAudioSource.PlayOneShot(hazardSound);
+                    }
+                }
+                else
+                {
+                    collected++;
+
+                    if (minigameAudioSource != null && collectSound != null)
+                    {
+                        minigameAudioSource.PlayOneShot(collectSound);
+                    }
+                }
+
                 Destroy(item.t.gameObject);
                 items.RemoveAt(i);
             }

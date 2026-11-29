@@ -22,6 +22,11 @@ public class Player : MonoBehaviour
     private bool isJumping; // añadido
     private SpriteRenderer spriteRenderer;
     // -----------------------------------------
+    
+    // ---- audio ----
+    [Header("Sonido de salto")]
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip jumpSound;
 
     private void Awake()
     {
@@ -78,6 +83,7 @@ public class Player : MonoBehaviour
                 direction = Vector3.up * jumpForce;
                 isJumping = true;  //añadido
                 animatedSprite.PlayJump();  //añadido
+                audioSource.PlayOneShot(jumpSound);
             }
         }
 

@@ -25,6 +25,10 @@ public class GameManager : MonoBehaviour
     private BackgroundManager backgroundManager; //cambio fondos
     private GroundManager groundManager;
 
+    [Header("Sonido Game Over")]  // audio
+    [SerializeField] private AudioSource gameOverAudioSource;
+    [SerializeField] private AudioClip gameOverSound;
+
     // ---- AÑADIDO: salvación ----
     private RescueMinigame rescue;
     private float speedBeforeDeath;
@@ -116,6 +120,10 @@ public class GameManager : MonoBehaviour
     // Este es el GameOver() original, sin cambios
     private void FinalGameOver()
     {
+        if (gameOverAudioSource != null && gameOverSound != null)
+        {
+            gameOverAudioSource.PlayOneShot(gameOverSound);
+        }
         gameSpeed = 0f;
         enabled = false;
 
