@@ -530,7 +530,7 @@ Transform:
   m_GameObject: {fileID: 213346670}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10, y: -1.79, z: 0}
+  m_LocalPosition: {x: 10, y: -2.31, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -549,24 +549,33 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objects:
-  - prefab: {fileID: 3926917011630731405, guid: 00c1ce9438af28f4783bc30ca53b61b8, type: 3}
+  - prefab: {fileID: 4874917406863935422, guid: d409bdbeb5da5914ab8f5db87e67e2bc, type: 3}
     spawnChance: 0.2
-  - prefab: {fileID: 9111235999010403720, guid: ce7211bb8f2860f41b8a7e7395de2c5b, type: 3}
+  - prefab: {fileID: 5507355619593335358, guid: 3d49ba4ec92abea4e9c7a09173deb0a8, type: 3}
     spawnChance: 0.18
-  - prefab: {fileID: 6584594803541806543, guid: 7d999cb4481defb4ba29fbe44d1f4ce0, type: 3}
+  - prefab: {fileID: 4211691118625289942, guid: 843894d32c7c90b42aed34e1480d8248, type: 3}
     spawnChance: 0.16
-  - prefab: {fileID: 3554295633068608032, guid: ad9ed36a50c4ba24eb1a3370c6703ba3, type: 3}
+  - prefab: {fileID: 1090127875608741785, guid: 6f5bab7d03e851343b6ea34c94b88283, type: 3}
     spawnChance: 0.14
   - prefab: {fileID: 2008811433931751997, guid: ff230da1cfce4db479376c551d41ee9a, type: 3}
     spawnChance: 0.12
   - prefab: {fileID: 6134549672178375514, guid: b9eec0f7332e5054e948886e935541a4, type: 3}
     spawnChance: 0.1
-  - prefab: {fileID: 9020847862631447337, guid: 5dccca64ef3c58f4985065fd38779786, type: 3}
+  - prefab: {fileID: 718466598870638547, guid: c321759980072ce458440c00a1fa19f0, type: 3}
     spawnChance: 0.05
-  - prefab: {fileID: 1990171607600727094, guid: c81ba2c6b66dc94468f6077b6cd24885, type: 3}
-    spawnChance: 0.28
   minSpawnRate: 1
   maxSpawnRate: 1.5
+  zone2Objects:
+  - prefab: {fileID: 1901342760644300105, guid: 148437db234622445831fdb70fa31751, type: 3}
+    spawnChance: 0.2
+  - prefab: {fileID: 1451775095321879162, guid: 967ad530eb567e3448f5461f521fc47c, type: 3}
+    spawnChance: 0.18
+  - prefab: {fileID: 5139653594025746518, guid: 02d4ed4add8915f4bb4c51df84c39e28, type: 3}
+    spawnChance: 0.16
+  - prefab: {fileID: 685889793115791869, guid: eec8a15792e24e34d822c360c77b8e4a, type: 3}
+    spawnChance: 0.1
+  - prefab: {fileID: 3707688861952045157, guid: 75b83e431ad6106408ee7cebdf3406e7, type: 3}
+    spawnChance: 0.05
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1518,8 +1527,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -1}
-  m_SizeDelta: {x: 200, y: 20}
+  m_AnchoredPosition: {x: 0.0000012814999, y: 0.000000059604645}
+  m_SizeDelta: {x: 159.7379, y: 12.1398}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1098115295
 MonoBehaviour:
@@ -1541,7 +1550,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 311785502, guid: a8d5f935ab241294881275d845bd902f, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -2503,8 +2512,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 165.70996, y: -43.18994}
-  m_SizeDelta: {x: 200, y: 20}
+  m_AnchoredPosition: {x: 196.2, y: -54.1}
+  m_SizeDelta: {x: 207.8785, y: 54.0205}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1939913016
 MonoBehaviour:
@@ -2519,14 +2528,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.335849, g: 0.335849, b: 0.335849, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -4171314711523277499, guid: a8d5f935ab241294881275d845bd902f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

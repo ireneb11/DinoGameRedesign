@@ -14,6 +14,10 @@ public class Spawner : MonoBehaviour
     public float minSpawnRate = 1f;
     public float maxSpawnRate = 2f;
 
+    [Header("ZONA 2")]  // objetos zona 2
+    public SpawnableObject[] zone2Objects;
+    private BackgroundManager backgroundManager;
+
     private void OnEnable()
     {
         Invoke(nameof(Spawn), Random.Range(minSpawnRate, maxSpawnRate));
@@ -23,12 +27,24 @@ public class Spawner : MonoBehaviour
     {
         CancelInvoke();
     }
+    private void Start()  // añadido
+    {
+        backgroundManager = FindFirstObjectByType<BackgroundManager>();
+    }
 
     private void Spawn()
     {
+        //añadido
+        bool secondZone = backgroundManager != null && backgroundManager.IsSecondZone;   
+        SpawnableObject[] currentObjects = secondZone
+            ? zone2Objects
+            : objects;
+
+
+
         float spawnChance = Random.value;
 
-        foreach (SpawnableObject obj in objects)
+        foreach (SpawnableObject obj in currentObjects)
         {
             if (spawnChance < obj.spawnChance)
             {

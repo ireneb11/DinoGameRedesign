@@ -1,43 +1,43 @@
 fileFormatVersion: 2
-guid: 611cc450932d96c41ad82828c82cb8b9
+guid: a8d5f935ab241294881275d845bd902f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -1217040634637423994
-    second: elementos_0
+      213: -4171314711523277499
+    second: Fondo_Dino_1_0
   - first:
-      213: -9073647926504122478
-    second: elementos_1
+      213: -7860933863830592948
+    second: Fondo_Dino_1_1
   - first:
-      213: 6151459299053561112
-    second: elementos_2
+      213: 9091006241874798032
+    second: Fondo_Dino_1_2
   - first:
-      213: 4751518241550565021
-    second: elementos_3
+      213: -3881904931038166586
+    second: Fondo_Dino_1_3
   - first:
-      213: 167067284470810707
-    second: elementos_4
+      213: -4585890227469536126
+    second: Fondo_Dino_1_4
   - first:
-      213: -2038838944648978210
-    second: elementos_5
+      213: -4167352485433802199
+    second: Fondo_Dino_1_5
   - first:
-      213: 3663714279278413714
-    second: elementos_6
+      213: -1676739826427725874
+    second: Fondo_Dino_1_6
   - first:
-      213: -6761452011892674410
-    second: elementos_7
+      213: 3727652899602363121
+    second: Fondo_Dino_1_7
   - first:
-      213: 7270180442428596330
-    second: elementos_8
+      213: 2073486952725124716
+    second: Fondo_Dino_1_8
   - first:
-      213: 2502446486208070791
-    second: elementos_9
+      213: 117214512128644201
+    second: Fondo_Dino_1_9
   - first:
-      213: -4110965547633473895
-    second: elementos_10
+      213: -2299530334057757415
+    second: Fondo_Dino_1_10
   - first:
-      213: 7455779261469718392
-    second: elementos_11
+      213: 8666311621623454611
+    second: Fondo_Dino_1_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -133,265 +133,309 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: elementos_0
+      name: Fondo_Dino_1_0
       rect:
         serializedVersion: 2
-        x: 69
-        y: 74
-        width: 15
-        height: 17
+        x: 19
+        y: 159
+        width: 44
+        height: 13
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 68a683fadf33c1fe0800000000000000
-      internalID: -1217040634637423994
+      spriteID: 5454b45de538c16c0800000000000000
+      internalID: -4171314711523277499
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_1
+      name: Fondo_Dino_1_1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 74
+        width: 15
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c42e983cc4a58e290800000000000000
+      internalID: -7860933863830592948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fondo_Dino_1_2
       rect:
         serializedVersion: 2
         x: 92
         y: 74
         width: 19
         height: 21
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 29713cbf84de31280800000000000000
-      internalID: -9073647926504122478
+      spriteID: 0d56ec1c20eb92e70800000000000000
+      internalID: 9091006241874798032
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_2
-      rect:
-        serializedVersion: 2
-        x: 107
-        y: 54
-        width: 26
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8156c5204af5e5550800000000000000
-      internalID: 6151459299053561112
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: elementos_3
+      name: Fondo_Dino_1_3
       rect:
         serializedVersion: 2
         x: 117
         y: 75
         width: 11
         height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d9ef8638aa8c0f140800000000000000
-      internalID: 4751518241550565021
+      spriteID: 6c102ad4804b02ac0800000000000000
+      internalID: -3881904931038166586
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_4
+      name: Fondo_Dino_1_4
       rect:
         serializedVersion: 2
         x: 130
         y: 75
         width: 21
         height: 30
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 358c8706fca815200800000000000000
-      internalID: 167067284470810707
+      spriteID: 2843ebc9225ab50c0800000000000000
+      internalID: -4585890227469536126
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_5
+      name: Fondo_Dino_1_5
       rect:
         serializedVersion: 2
         x: 158
-        y: 71
-        width: 48
-        height: 32
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        y: 75
+        width: 11
+        height: 26
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ed027f538c694b3e0800000000000000
-      internalID: -2038838944648978210
+      spriteID: 92280eb7ef69a26c0800000000000000
+      internalID: -4167352485433802199
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_6
+      name: Fondo_Dino_1_6
       rect:
         serializedVersion: 2
-        x: 26
-        y: 48
-        width: 33
-        height: 15
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 172
+        y: 81
+        width: 29
+        height: 11
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2978aeec9b028d230800000000000000
-      internalID: 3663714279278413714
+      spriteID: ec77609f2060bb8e0800000000000000
+      internalID: -1676739826427725874
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_7
+      name: Fondo_Dino_1_7
       rect:
         serializedVersion: 2
         x: 69
         y: 54
         width: 34
         height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 6907949083f7a22a0800000000000000
-      internalID: -6761452011892674410
+      spriteID: 1f2f0ceef884bb330800000000000000
+      internalID: 3727652899602363121
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_8
+      name: Fondo_Dino_1_8
       rect:
         serializedVersion: 2
-        x: 27
-        y: 40
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 108
+        y: 54
+        width: 25
+        height: 17
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a60e2f3e79ed4e460800000000000000
-      internalID: 7270180442428596330
+      spriteID: c66969fc56186cc10800000000000000
+      internalID: 2073486952725124716
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: elementos_9
-      rect:
-        serializedVersion: 2
-        x: 33
-        y: 37
-        width: 13
-        height: 12
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7844bd712d97ab220800000000000000
-      internalID: 2502446486208070791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: elementos_10
-      rect:
-        serializedVersion: 2
-        x: 46
-        y: 41
-        width: 7
-        height: 7
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 99600718d9ae2f6c0800000000000000
-      internalID: -4110965547633473895
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: elementos_11
+      name: Fondo_Dino_1_9
       rect:
         serializedVersion: 2
         x: 68
         y: 20
         width: 34
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        height: 17
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 87770a36cbf387760800000000000000
-      internalID: 7455779261469718392
+      spriteID: 964d2fd4afd60a100800000000000000
+      internalID: 117214512128644201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fondo_Dino_1_10
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 16
+        width: 32
+        height: 26
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9158048385d6610e0800000000000000
+      internalID: -2299530334057757415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fondo_Dino_1_11
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 15
+        width: 18
+        height: 16
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b94b7f08ce44870800000000000000
+      internalID: 8666311621623454611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fondo_Dino_1_12
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 145
+        width: 34
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91996ee48d56b6d4fb18a97d09b89f94
+      internalID: 311785502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fondo_Dino_1_13
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 151
+        width: 34
+        height: 3
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7032dd14afe580542b8221c121e13963
+      internalID: 2101453441
       vertices: []
       indices: 
       edges: []
@@ -400,7 +444,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 16d350f7c16257948a458aeff590990e
     internalID: 0
     vertices: []
     indices: 
@@ -408,20 +452,26 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+      - key: SpriteEditor.SliceOnImport
+        value: False
     nameFileIdTable:
-      elementos_0: -1217040634637423994
-      elementos_1: -9073647926504122478
-      elementos_10: -4110965547633473895
-      elementos_11: 7455779261469718392
-      elementos_2: 6151459299053561112
-      elementos_3: 4751518241550565021
-      elementos_4: 167067284470810707
-      elementos_5: -2038838944648978210
-      elementos_6: 3663714279278413714
-      elementos_7: -6761452011892674410
-      elementos_8: 7270180442428596330
-      elementos_9: 2502446486208070791
+      Fondo_Dino_1_0: -4171314711523277499
+      Fondo_Dino_1_1: -7860933863830592948
+      Fondo_Dino_1_10: -2299530334057757415
+      Fondo_Dino_1_11: 8666311621623454611
+      Fondo_Dino_1_12: 311785502
+      Fondo_Dino_1_13: 2101453441
+      Fondo_Dino_1_2: 9091006241874798032
+      Fondo_Dino_1_3: -3881904931038166586
+      Fondo_Dino_1_4: -4585890227469536126
+      Fondo_Dino_1_5: -4167352485433802199
+      Fondo_Dino_1_6: -1676739826427725874
+      Fondo_Dino_1_7: 3727652899602363121
+      Fondo_Dino_1_8: 2073486952725124716
+      Fondo_Dino_1_9: 117214512128644201
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
