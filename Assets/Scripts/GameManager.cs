@@ -14,7 +14,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private TextMeshProUGUI scoreText;
     [SerializeField] private TextMeshProUGUI hiscoreText;
-    [SerializeField] private TextMeshProUGUI gameOverText;
+    [SerializeField] private GameObject gameOverText;
     [SerializeField] private Button retryButton;
     [Tooltip("Segundos de animación de muerte antes de la pantalla de salvación")]
     [SerializeField] private float deathAnimationTime = 1f;
@@ -82,8 +82,7 @@ public class GameManager : MonoBehaviour
         gameSpeed = initialGameSpeed;
         enabled = true;
         backgroundManager.ResetToFirstZone(); //reset fondos
-        if (groundManager != null)
-            groundManager.ResetToFirstZone();
+
 
         // AÑADIDO
         rescueUsed = false;
@@ -93,7 +92,7 @@ public class GameManager : MonoBehaviour
         player.GetComponent<AnimatedSprite>().ResetToRun();
 
         spawner.gameObject.SetActive(true);
-        gameOverText.gameObject.SetActive(false);
+        gameOverText.SetActive(false);
         retryButton.gameObject.SetActive(false);
 
         UpdateHiscore();
@@ -122,7 +121,7 @@ public class GameManager : MonoBehaviour
 
         player.gameObject.SetActive(false);
         spawner.gameObject.SetActive(false);
-        gameOverText.gameObject.SetActive(true);
+        gameOverText.SetActive(true);
         retryButton.gameObject.SetActive(true);
 
         UpdateHiscore();

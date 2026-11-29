@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 133678043673487253}
   - component: {fileID: 7584496250159491206}
-  - component: {fileID: 7052166650855413333}
+  - component: {fileID: -5871811696376634265}
+  - component: {fileID: 3650307592867025193}
   m_Layer: 5
   m_Name: RescueHazard
   m_TagString: Untagged
@@ -45,7 +46,7 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1032059456119468145}
   m_CullTransparentMesh: 1
---- !u!114 &7052166650855413333
+--- !u!114 &-5871811696376634265
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -54,21 +55,43 @@ MonoBehaviour:
   m_GameObject: {fileID: 1032059456119468145}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 7c75f2f452882424ebc36ceab453b976, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
+  m_Sprite: {fileID: -2219461414657120696, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &3650307592867025193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1032059456119468145}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2de6be9deb60d074cab35b612fcc11da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverAnimation
+  frames:
+  - {fileID: -2219461414657120696, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  - {fileID: 968010396, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  - {fileID: -899151378, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  - {fileID: 1384237896, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  - {fileID: 1965377330, guid: f23ab509889430a408068d4a9917776c, type: 3}
+  framesPerSecond: 8
