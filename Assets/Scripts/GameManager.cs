@@ -62,6 +62,17 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        // ocultar cursor
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        //musica 
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PlayGameMusic();
+        }
+
+
         player = FindFirstObjectByType<Player>();
         spawner = FindFirstObjectByType<Spawner>();
         backgroundManager = FindFirstObjectByType<BackgroundManager>();// cambio fondo
@@ -120,6 +131,13 @@ public class GameManager : MonoBehaviour
     // Este es el GameOver() original, sin cambios
     private void FinalGameOver()
     {
+        //parar musica
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.StopMusic();
+        }
+
+
         if (gameOverAudioSource != null && gameOverSound != null)
         {
             gameOverAudioSource.PlayOneShot(gameOverSound);
@@ -139,6 +157,13 @@ public class GameManager : MonoBehaviour
     private void StartRescue()
     {
         IsRescuing = true;
+        
+        //parar musica
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.StopMusic();
+        }
+
         speedBeforeDeath = gameSpeed;
 
         gameSpeed = 0f;   // congela suelo y obstáculos
@@ -170,6 +195,14 @@ public class GameManager : MonoBehaviour
 
         if (success)
         {
+
+            //musica
+            if (MusicManager.Instance != null)
+            {
+                MusicManager.Instance.PlayGameMusic();
+            }
+
+
             // Al ganar el minijuego, comienza la Zona 2
             if (backgroundManager != null)
             {

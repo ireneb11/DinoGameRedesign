@@ -85,6 +85,12 @@ public class RescueMinigame : MonoBehaviour
 
         panel.SetActive(true);
 
+        //musica
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PlayMinigameMusic();
+        }
+
         // Ordena los carriles de abajo a arriba, da igual en qué orden los hayas puesto
         Array.Sort(lanes, (a, b) => a.position.y.CompareTo(b.position.y));
 
