@@ -1,5 +1,5 @@
 
-
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -14,6 +14,9 @@ public class MusicManager : MonoBehaviour
 
     private AudioSource audioSource;
     [SerializeField] private AudioMixerGroup musicGroup;
+
+    private Coroutine fadeCoroutine;
+    [SerializeField] private float fadeDuration = 1f;
 
     private void Awake()
     {
@@ -76,5 +79,32 @@ public class MusicManager : MonoBehaviour
     public void StopMusic()
     {
         audioSource.Stop();
+    }
+
+    public void FadeOutMusic()
+    {
+        if (fadeCoroutine != null)
+            StopCoroutine(fadeCoroutine);
+
+        fadeCoroutine = StartCoroutine(FadeOut());
+    }
+
+    private IEnumerator FadeOut()
+    {
+        float startVolume = audioSource.volume;
+        float elapsed = 0f;
+
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            audioSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / fadeDuration);
+            yield return null;
+        }
+
+        audioSource.volume = 0f;
+        audioSource.Stop();
+        audioSource.volume = startVolume;
+
+        fadeCoroutine = null;
     }
 }

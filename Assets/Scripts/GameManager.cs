@@ -86,6 +86,16 @@ public class GameManager : MonoBehaviour
 
     public void NewGame()
     {
+        // Ocultar cursor al volver a jugar
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
+
+        // Volver a reproducir la música del juego
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.PlayGameMusic();
+        }
+
         Obstacle[] obstacles = FindObjectsOfType<Obstacle>();
 
         foreach (var obstacle in obstacles)
@@ -149,6 +159,10 @@ public class GameManager : MonoBehaviour
         spawner.gameObject.SetActive(false);
         gameOverText.SetActive(true);
         retryButton.gameObject.SetActive(true);
+
+        // Mostrar cursor para poder pulsar RETRY
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
 
         UpdateHiscore();
     }

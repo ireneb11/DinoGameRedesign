@@ -251,20 +251,32 @@ MonoBehaviour:
   buttonFont: {fileID: 11400000, guid: 17b482b27989b2e42ba2cc9a5969d05a, type: 2}
   mouseSprite: {fileID: 2800000, guid: a6142bfc650d4bb4c9a70cf65c3b07ba, type: 3}
   mouseHotspot: {x: 0, y: 0}
-  optionsBackground: {fileID: 21300000, guid: 72dd45f0cd8b8b044a3e1bb4a53735bb, type: 3}
-  optionsTitlePosition: {x: 0, y: 250}
-  musicPosition: {x: 0, y: 100}
-  soundPosition: {x: 0, y: -50}
+  optionsBackground: {fileID: 21300000, guid: 25e4e534c8ff7084fa824620147028af, type: 3}
+  optionsTitlePosition: {x: 0, y: 280}
+  musicPosition: {x: 0, y: 140}
+  soundPosition: {x: 0, y: -40.2}
   controlsPosition: {x: 0, y: -200}
   closePosition: {x: 750, y: 400}
   optionsTitleSize: 80
   optionsTextSize: 45
   closeSize: 50
+  optionsTextColor: '#FFFFFF'
   audioMixer: {fileID: 24100000, guid: 359637b064b96284ab70c3afcc94ea54, type: 2}
   musicSliderPosition: {x: 0, y: 40}
   soundSliderPosition: {x: 0, y: -110}
   sliderWidth: 400
   sliderHeight: 30
+  buttonClickSound: {fileID: 8300000, guid: 4ab4bfdbe6742ce4586b7285dc8e1d9b, type: 3}
+  sfxGroup: {fileID: 1339101041998747447, guid: 359637b064b96284ab70c3afcc94ea54, type: 2}
+  buttonVolume: 1
+  loadingText: ENTRANDO EN LA NAVE...
+  typingSpeed: 0.06
+  loadingTextPosition: {x: 0, y: 0}
+  loadingTextSize: 45
+  loadingTextColor: {r: 0, g: 1, b: 1, a: 1}
+  loadingBackgroundColor: '#050F28'
+  loadingSound: {fileID: 8300000, guid: 13553545179501b429507b0939bb334a, type: 3}
+  loadingSoundVolume: 1
 --- !u!4 &331492984
 Transform:
   m_ObjectHideFlags: 0
@@ -310,10 +322,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4dd0ba9c9bdf72e45922fce17cd1f4e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
-  menuMusic: {fileID: 8300000, guid: 13553545179501b429507b0939bb334a, type: 3}
-  gameMusic: {fileID: 8300000, guid: 7b585256c31790f4ba309bf07b5587bb, type: 3}
+  menuMusic: {fileID: 8300000, guid: 3856b21990b0d7b449fffff8476de28f, type: 3}
+  gameMusic: {fileID: 8300000, guid: f054d0142718eca48b6b04b7fe6e1d45, type: 3}
   minigameMusic: {fileID: 8300000, guid: 709a968d9146abf4792ae579c37260f2, type: 3}
   musicGroup: {fileID: 1190349844443114758, guid: 359637b064b96284ab70c3afcc94ea54, type: 2}
+  fadeDuration: 1
 --- !u!4 &810194015
 Transform:
   m_ObjectHideFlags: 0

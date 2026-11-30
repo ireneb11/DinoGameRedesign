@@ -1,10 +1,11 @@
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
-using UnityEngine.Audio;
 
 public class MainMenu : MonoBehaviour
 {
@@ -50,31 +51,70 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private float optionsTextSize = 45;
     [SerializeField] private float closeSize = 50;
 
+    [Header("Color de los textos de OPTIONS")]
+    [SerializeField] private string optionsTextColor = "#D6B56D";
+
     private GameObject optionsPanel;
 
-
+    //audio
     [Header("Audio Mixer")]
     [SerializeField] private AudioMixer audioMixer;
 
     [Header("Posiciones de los sliders")]
-    [SerializeField] private Vector2 musicSliderPosition = new Vector2(0, 40);
+    [SerializeField] private Vector2 musicSliderPosition = new Vector2(0, 200);
     [SerializeField] private Vector2 soundSliderPosition = new Vector2(0, -110);
 
     [SerializeField] private float sliderWidth = 400;
     [SerializeField] private float sliderHeight = 30;
+
+    [Header("Sonido de botones")]
+    [SerializeField] private AudioClip buttonClickSound;
+    [SerializeField] private AudioMixerGroup sfxGroup;
+    [SerializeField] private float buttonVolume = 1f;
+
+    private AudioSource buttonAudioSource;
     //--------------
 
+    // pantalla carga
+    [Header("Pantalla de entrada")]
+    [SerializeField] private string loadingText = "ENTRANDO EN LA NAVE...";
+    [SerializeField] private float typingSpeed = 0.06f;
+    [SerializeField] private Vector2 loadingTextPosition = new Vector2(0, 0);
+    [SerializeField] private float loadingTextSize = 45;
+    [SerializeField] private Color loadingTextColor = Color.cyan;
+    [SerializeField] private string loadingBackgroundColor = "#050F28";
 
+    private GameObject loadingPanel;
+    private TextMeshProUGUI loadingTMP;
+    private bool startingGame = false;
+
+    [Header("Sonido de pantalla de carga")]
+    [SerializeField] private AudioClip loadingSound;
+    [SerializeField] private float loadingSoundVolume = 1f;
+
+    private AudioSource loadingAudioSource;
 
 
 
     private void Start()
     {
         ShowMouse();
+
         if (MusicManager.Instance != null)
         {
             MusicManager.Instance.PlayMenuMusic();
         }
+        buttonAudioSource = gameObject.AddComponent<AudioSource>();
+        buttonAudioSource.playOnAwake = false;
+        buttonAudioSource.spatialBlend = 0f;
+        buttonAudioSource.outputAudioMixerGroup = sfxGroup;
+        //audio pantalla carga
+        loadingAudioSource = gameObject.AddComponent<AudioSource>();
+        loadingAudioSource.playOnAwake = false;
+        loadingAudioSource.spatialBlend = 0f;
+        loadingAudioSource.volume = loadingSoundVolume;
+        loadingAudioSource.outputAudioMixerGroup = sfxGroup;
+
 
         CreateCanvas();
         CreateBackground();
@@ -82,6 +122,8 @@ public class MainMenu : MonoBehaviour
         CreateMenuButtons();
 
         CreateOptionsPanel();
+        CreateLoadingPanel();
+
     }
 
     // CREAR CANVAS
@@ -184,6 +226,11 @@ public class MainMenu : MonoBehaviour
         image.color = new Color(1, 1, 1, 0);
 
         Button button = buttonObject.AddComponent<Button>();
+        if (buttonName != "PlayButton")
+        {
+            button.onClick.AddListener(PlayButtonSound);
+        }
+
         button.onClick.AddListener(action);
 
         // El botón será invisible, pero seguirá recibiendo clics
@@ -191,6 +238,38 @@ public class MainMenu : MonoBehaviour
     }
     public void Play()
     {
+        if (startingGame) return;
+
+        startingGame = true;
+
+        // Hacer desaparecer la música del menú
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.FadeOutMusic();
+        }
+
+        optionsPanel.SetActive(false);
+        loadingPanel.SetActive(true);
+
+        if (loadingSound != null)
+        {
+            loadingAudioSource.PlayOneShot(loadingSound, loadingSoundVolume);
+        }
+
+        StartCoroutine(TypeLoadingText());
+    }
+    private IEnumerator TypeLoadingText()
+    {
+        loadingTMP.text = "";
+
+        foreach (char letter in loadingText)
+        {
+            loadingTMP.text += letter;
+            yield return new WaitForSeconds(typingSpeed);
+        }
+
+        yield return new WaitForSeconds(1f);
+
         SceneManager.LoadScene("Game");
     }
 
@@ -259,13 +338,13 @@ public class MainMenu : MonoBehaviour
             controlsPosition, optionsTextSize, optionsPanel.transform);
 
         CreatePanelText("JumpText", "JUMP: SPACE",
-    controlsPosition + new Vector2(0, -65), 35, optionsPanel.transform);
+    controlsPosition + new Vector2(0, -85), 25, optionsPanel.transform);
 
         CreatePanelText("MovementText", "MOVEMENT: W / S",
-            controlsPosition + new Vector2(0, -125), 35, optionsPanel.transform);
+            controlsPosition + new Vector2(0, -125), 25, optionsPanel.transform);
 
         CreatePanelText("AbilityText", "SPECIAL ABILITY: E",
-            controlsPosition + new Vector2(0, -185), 35, optionsPanel.transform);
+            controlsPosition + new Vector2(0, -165), 25, optionsPanel.transform);
 
         CreateVolumeSlider("MusicSlider", musicSliderPosition, "MusicVolume");
         CreateVolumeSlider("SoundSlider", soundSliderPosition, "SFXVolume");
@@ -291,7 +370,8 @@ public class MainMenu : MonoBehaviour
         tmp.text = text;
         tmp.fontSize = size;
         tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = Color.white;
+        ColorUtility.TryParseHtmlString(optionsTextColor, out Color parsedColor);
+        tmp.color = parsedColor;
         tmp.font = buttonFont;
         tmp.raycastTarget = false;
     }
@@ -383,6 +463,7 @@ public class MainMenu : MonoBehaviour
         image.color = new Color(1, 1, 1, 0);
 
         Button button = closeObject.AddComponent<Button>();
+        button.onClick.AddListener(PlayButtonSound);
         button.onClick.AddListener(CloseOptions);
 
         GameObject xText = new GameObject("X");
@@ -406,5 +487,55 @@ public class MainMenu : MonoBehaviour
     public void CloseOptions()
     {
         optionsPanel.SetActive(false);
+    }
+
+    //audio 
+    private void PlayButtonSound()
+    {
+        if (buttonClickSound != null && buttonAudioSource != null)
+        {
+            buttonAudioSource.PlayOneShot(buttonClickSound, buttonVolume);
+        }
+    }
+
+
+    // pantalla carga 
+    private void CreateLoadingPanel()
+    {
+        loadingPanel = new GameObject("LoadingPanel");
+        loadingPanel.transform.SetParent(canvas.transform, false);
+
+        RectTransform panelRect = loadingPanel.AddComponent<RectTransform>();
+        panelRect.anchorMin = Vector2.zero;
+        panelRect.anchorMax = Vector2.one;
+        panelRect.offsetMin = Vector2.zero;
+        panelRect.offsetMax = Vector2.zero;
+
+        // Fondo azul configurable mediante HEX
+        Image background = loadingPanel.AddComponent<Image>();
+
+        if (ColorUtility.TryParseHtmlString(loadingBackgroundColor, out Color parsedBackgroundColor))
+        {
+            background.color = parsedBackgroundColor;
+        }
+
+        // Crear texto
+        GameObject textObject = new GameObject("LoadingText");
+        textObject.transform.SetParent(loadingPanel.transform, false);
+
+        RectTransform textRect = textObject.AddComponent<RectTransform>();
+        textRect.anchoredPosition = loadingTextPosition;
+        textRect.sizeDelta = new Vector2(1400, 150);
+
+        loadingTMP = textObject.AddComponent<TextMeshProUGUI>();
+        loadingTMP.text = "";
+        loadingTMP.fontSize = loadingTextSize;
+        loadingTMP.alignment = TextAlignmentOptions.Center;
+        loadingTMP.color = loadingTextColor;
+        loadingTMP.font = buttonFont;
+        loadingTMP.raycastTarget = false;
+
+        // Ocultar hasta que se pulse PLAY
+        loadingPanel.SetActive(false);
     }
 }
