@@ -6,6 +6,7 @@ using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Image = UnityEngine.UI.Image;
+using UnityEngine.EventSystems;
 
 public class MainMenu : MonoBehaviour
 {
@@ -14,13 +15,21 @@ public class MainMenu : MonoBehaviour
 
     [Header("Posiciones de los textos")]
     [SerializeField] private Vector2 titlePosition = new Vector2(0, 250);
+    [SerializeField] private Vector2 subtitlePosition = new Vector2(0, 150);
+    [SerializeField] private Color subtitleColor = Color.cyan;
     [SerializeField] private Vector2 playPosition = new Vector2(0, 50);
     [SerializeField] private Vector2 optionsPosition = new Vector2(0, -100);
     [SerializeField] private Vector2 exitPosition = new Vector2(0, -250);
 
     [Header("Tamaño de los textos")]
     [SerializeField] private float titleSize = 100;
+    [SerializeField] private float subtitleSize = 35;
     [SerializeField] private float buttonTextSize = 60;
+
+    [Header("Colores de los botones")]
+    [SerializeField] private Color normalButtonColor = Color.white;
+    [SerializeField] private Color hoverButtonColor = Color.cyan;
+
 
     [Header("Fuentes")]
     [SerializeField] private TMP_FontAsset titleFont;
@@ -176,7 +185,8 @@ public class MainMenu : MonoBehaviour
     // CREAR TITULO Y TEXTOS DEL MENU
     private void CreateMenuTexts()
     {
-        CreateText("Title", "DINO GAME", titlePosition, titleSize);
+        CreateText("Title", "   ", titlePosition, titleSize);
+        CreateText("Subtitle", "SYSTEM CONTROL LOST", subtitlePosition, subtitleSize);
 
         CreateText("PlayText", "PLAY", playPosition, buttonTextSize);
 
@@ -201,9 +211,10 @@ public class MainMenu : MonoBehaviour
         TextMeshProUGUI tmp = textObject.AddComponent<TextMeshProUGUI>();
 
         tmp.text = text;
+        tmp.raycastTarget = false;
         tmp.fontSize = size;
         tmp.alignment = TextAlignmentOptions.Left;
-        tmp.color = Color.white;
+        tmp.color = objectName == "Subtitle" ? subtitleColor : Color.white;
 
         // Asignar fuente
         if (objectName == "Title")
@@ -215,6 +226,29 @@ public class MainMenu : MonoBehaviour
     private void CreateButton(string buttonName, Vector2 position, UnityEngine.Events.UnityAction action)
     {
         GameObject buttonObject = new GameObject(buttonName);
+
+
+
+        // Buscar el texto asociado al botón
+        string textName = buttonName.Replace("Button", "Text");
+
+        Transform textTransform = canvas.transform.Find(textName);
+
+        if (textTransform != null)
+        {
+            TextMeshProUGUI buttonText = textTransform.GetComponent<TextMeshProUGUI>();
+
+            if (buttonText != null)
+            {
+                buttonText.color = normalButtonColor;
+
+                ButtonHoverEffect hover = buttonObject.AddComponent<ButtonHoverEffect>();
+                hover.Initialize(buttonText, normalButtonColor, hoverButtonColor);
+            }
+        }
+
+
+
 
         buttonObject.transform.SetParent(canvas.transform, false);
 
@@ -236,6 +270,8 @@ public class MainMenu : MonoBehaviour
         // El botón será invisible, pero seguirá recibiendo clics
         image.raycastTarget = true;
     }
+
+
     public void Play()
     {
         if (startingGame) return;
@@ -291,6 +327,36 @@ public class MainMenu : MonoBehaviour
         CreateButton("PlayButton", playPosition, Play);
         CreateButton("OptionsButton", optionsPosition, Options);
         CreateButton("ExitButton", exitPosition, Exit);
+    }
+
+    public class ButtonHoverEffect : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
+    {
+        private TextMeshProUGUI buttonText;
+        private Color normalColor;
+        private Color hoverColor;
+
+        public void Initialize(TextMeshProUGUI text, Color normal, Color hover)
+        {
+            buttonText = text;
+            normalColor = normal;
+            hoverColor = hover;
+        }
+
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (buttonText != null)
+            {
+                buttonText.color = hoverColor;
+            }
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            if (buttonText != null)
+            {
+                buttonText.color = normalColor;
+            }
+        }
     }
 
     // CURSOR-------------------

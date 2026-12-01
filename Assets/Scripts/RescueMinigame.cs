@@ -143,7 +143,7 @@ public class RescueMinigame : MonoBehaviour
 
         if (timerText != null)
         {
-            timerText.text = $"Objetos {collected}/{itemsRequired}   {Mathf.Max(0f, timeLeft):F1}s";
+            timerText.text = $"Items collected {collected}/{itemsRequired}   {Mathf.Max(0f, timeLeft):F1}s";
         }
 
         if (collected >= itemsRequired) Finish(true);

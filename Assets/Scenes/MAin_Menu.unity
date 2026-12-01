@@ -240,13 +240,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c493724c40bd06d4f926b01b0538eb52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  backgroundSprite: {fileID: 21300000, guid: 20aa77a4277e3824984a2b79050c9e1b, type: 3}
+  backgroundSprite: {fileID: 21300000, guid: 3378763643458734c81b49d5f7e19463, type: 3}
   titlePosition: {x: 470, y: 250}
-  playPosition: {x: 650, y: -60}
-  optionsPosition: {x: 650, y: -160}
-  exitPosition: {x: 650, y: -250}
+  subtitlePosition: {x: 414.7, y: 51.1}
+  subtitleColor: {r: 0, g: 1, b: 1, a: 1}
+  playPosition: {x: 580, y: -60}
+  optionsPosition: {x: 580, y: -160}
+  exitPosition: {x: 580, y: -250}
   titleSize: 180
+  subtitleSize: 35
   buttonTextSize: 60
+  normalButtonColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverButtonColor: {r: 1, g: 0, b: 0.8499999, a: 1}
   titleFont: {fileID: 11400000, guid: 17b482b27989b2e42ba2cc9a5969d05a, type: 2}
   buttonFont: {fileID: 11400000, guid: 17b482b27989b2e42ba2cc9a5969d05a, type: 2}
   mouseSprite: {fileID: 2800000, guid: a6142bfc650d4bb4c9a70cf65c3b07ba, type: 3}
@@ -269,7 +274,7 @@ MonoBehaviour:
   buttonClickSound: {fileID: 8300000, guid: 4ab4bfdbe6742ce4586b7285dc8e1d9b, type: 3}
   sfxGroup: {fileID: 1339101041998747447, guid: 359637b064b96284ab70c3afcc94ea54, type: 2}
   buttonVolume: 1
-  loadingText: ENTRANDO EN LA NAVE...
+  loadingText: BOARDING SHIP...
   typingSpeed: 0.06
   loadingTextPosition: {x: 0, y: 0}
   loadingTextSize: 45
@@ -324,7 +329,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MusicManager
   menuMusic: {fileID: 8300000, guid: 3856b21990b0d7b449fffff8476de28f, type: 3}
   gameMusic: {fileID: 8300000, guid: f054d0142718eca48b6b04b7fe6e1d45, type: 3}
-  minigameMusic: {fileID: 8300000, guid: 709a968d9146abf4792ae579c37260f2, type: 3}
+  minigameMusic: {fileID: 8300000, guid: 0ade50eac5a537f4dab26f2e13cea20c, type: 3}
   musicGroup: {fileID: 1190349844443114758, guid: 359637b064b96284ab70c3afcc94ea54, type: 2}
   fadeDuration: 1
 --- !u!4 &810194015

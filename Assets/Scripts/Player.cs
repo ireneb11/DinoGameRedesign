@@ -24,9 +24,11 @@ public class Player : MonoBehaviour
     // -----------------------------------------
     
     // ---- audio ----
-    [Header("Sonido de salto")]
+    [Header("Sonido ")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip jumpSound;
+    [SerializeField] private AudioClip collisionSound;
+    [SerializeField] private float collisionVolume = 1f;
 
     private void Awake()
     {
@@ -92,9 +94,16 @@ public class Player : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Obstacle"))
+        if (other.CompareTag("Obstacle") && !dead)
         {
             dead = true;
+
+            // Sonido de choque
+            if (audioSource != null && collisionSound != null)
+            {
+                audioSource.PlayOneShot(collisionSound, collisionVolume);
+            }
+
             animatedSprite.PlayDead();
             GameManager.Instance.GameOver();
         }

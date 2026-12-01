@@ -233,6 +233,8 @@ MonoBehaviour:
   deathSprite: {fileID: 0}
   audioSource: {fileID: 148280}
   jumpSound: {fileID: 8300000, guid: b98fa41345f9b554d925c42706d8393c, type: 3}
+  collisionSound: {fileID: 8300000, guid: 3f072a75711fb384dbced2a5af416a4e, type: 3}
+  collisionVolume: 1
 --- !u!114 &148277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -443,7 +445,7 @@ MonoBehaviour:
   trapGap: 0.35
   panel: {fileID: 944035242}
   timerText: {fileID: 776853498}
-  readyMessage: "\xA1Prep\xE1rate!"
+  readyMessage: Get ready!
   lanes:
   - {fileID: 1151298184}
   - {fileID: 1729515968}
@@ -862,11 +864,11 @@ MonoBehaviour:
   - prefab: {fileID: 1451775095321879162, guid: 967ad530eb567e3448f5461f521fc47c, type: 3}
     spawnChance: 0.18
   - prefab: {fileID: 5139653594025746518, guid: 02d4ed4add8915f4bb4c51df84c39e28, type: 3}
-    spawnChance: 0.16
+    spawnChance: 0.2
   - prefab: {fileID: 685889793115791869, guid: eec8a15792e24e34d822c360c77b8e4a, type: 3}
-    spawnChance: 0.1
+    spawnChance: 0.13
   - prefab: {fileID: 3707688861952045157, guid: 75b83e431ad6106408ee7cebdf3406e7, type: 3}
-    spawnChance: 0.05
+    spawnChance: 0.1
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -1356,7 +1358,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.0000076293945, y: 0}
-  m_SizeDelta: {x: 716.0978, y: 110.24}
+  m_SizeDelta: {x: 871, y: 110.24}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &808728476
 GameObject:
@@ -2448,6 +2450,15 @@ MonoBehaviour:
   deathAnimationTime: 1
   gameOverAudioSource: {fileID: 1501353568}
   gameOverSound: {fileID: 8300000, guid: 0c713a6b306d33d4381c3b3c44d79f58, type: 3}
+  exterminationText: THREAT NEUTRALIZED
+  exterminationFont: {fileID: 11400000, guid: 17b482b27989b2e42ba2cc9a5969d05a, type: 2}
+  exterminationTypingSpeed: 0.13
+  exterminationWaitTime: 0.5
+  exterminationTextPosition: {x: 0, y: 0}
+  exterminationTextSize: 45
+  exterminationTextColor: {r: 0, g: 1, b: 1, a: 1}
+  exterminationBackgroundColor: '#050F28'
+  exterminationSound: {fileID: 8300000, guid: dc6eb8b5cc19af44b8848c7afa440299, type: 3}
 --- !u!4 &1501353567
 Transform:
   m_ObjectHideFlags: 0
